@@ -2,10 +2,13 @@ package main
 
 import (
 	"AuthInGo/app"
+	"AuthInGo/config/env"
 )
 
 func main() {
-	cfg := app.NewConfig(":8080")
+	env.Load()
+	port := env.GetString("PORT", ":8080")
+	cfg := app.NewConfig(port)
 	app := app.NewApplication(*cfg)
 
 	app.Run()
