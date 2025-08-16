@@ -21,14 +21,12 @@ func NewConfig(addr string) *Config {
 }
 
 type Application struct {
-	Config  Config
-	Storage *repositories.Storage
+	Config Config
 }
 
 func NewApplication(cfg Config) *Application {
 	return &Application{
-		Config:  cfg,
-		Storage: repositories.NewStorage(),
+		Config: cfg,
 	}
 }
 
