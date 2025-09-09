@@ -1,0 +1,54 @@
+package utils
+
+import (
+	"encoding/json"
+	"fmt"
+	"net/http"
+
+	"github.com/go-playground/validator/v10"
+)
+
+var Validator *validator.Validate
+
+func init() {
+	fmt.Println("Initializing json utils")
+	Validator = NewValidator()
+}
+
+func NewValidator() *validator.Validate {
+	return validator.New(validator.WithRequiredStructEnabled())
+}
+
+func WriteJsonResponse(w http.ResponseWriter, status int, data any) error {
+	w.Header().Set("Content-Type", "application/json") // set the content type to application/json
+
+	w.WriteHeader(status) // set the http status code
+
+	return json.NewEncoder(w).Encode(data) // Encode the data as json and write it to the response
+}
+
+func WriteJsonSuccessResponse(w http.ResponseWriter, status int, message string, data any) error {
+	response := map[string]any{}
+
+	response["message"] = message
+	response["data"] = data
+	response["status"] = "success"
+
+	return WriteJsonResponse(w, status, response)
+}
+
+func WriteJsonErrorResponse(w http.ResponseWriter, status int, message string, err error) error {
+	response := map[string]any{}
+
+	response["message"] = message
+	response["error"] = err.Error()
+	response["status"] = "error"
+
+	return WriteJsonResponse(w, status, response)
+}
+
+func ReadJsonRequest(r *http.Request, result any) error {
+	decoder := json.NewDecoder(r.Body)
+	decoder.DisallowUnknownFields() // prevent unknown fields from being included in the json body
+	return decoder.Decode(result)
+}

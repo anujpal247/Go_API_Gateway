@@ -1,7 +1,9 @@
 package controllers
 
 import (
+	"AuthInGo/dto"
 	"AuthInGo/services"
+	"AuthInGo/utils"
 	"net/http"
 )
 
@@ -15,6 +17,14 @@ func NewUserController(_userService services.UserService) *UserController {
 	}
 }
 
-func (c *UserController) CreateUser(w http.ResponseWriter, r *http.Request) {
-	w.Write([]byte("User registration endpoint"))
+func (u *UserController) CreateUser(w http.ResponseWriter, r *http.Request) {
+	payload := r.Context().Value("payload").(dto.CreateUserRequestDTO)
+	user, err := u.userService.CreateUser(&payload)
+
+	if err != nil {
+		utils.WriteJsonErrorResponse(w, http.StatusBadRequest, "Error creating user", err)
+		return
+	}
+
+	utils.WriteJsonSuccessResponse(w, http.StatusOK, "User created successfully", user)
 }

@@ -1,5 +1,5 @@
 MIGRATIONS_FOLDER=db/migrations 
-DB_URL=root:password@tcp(localhost:3306)/mydatabase
+DB_URL=root:my-secret-pw@tcp(localhost:3306)/AuthInGo
 
 # Create new migration
 migrate-create: # gmake migrate-create name="create_users_table"

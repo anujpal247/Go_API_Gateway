@@ -23,7 +23,7 @@ INSERT INTO permissions (name, description, resource, action) VALUES
 ('permission:read', 'Permission to read permissions', 'permission', 'read'),
 ('permission:write', 'Permission to write permissions', 'permission', 'write'),
 ('permission:delete', 'Permission to delete permissions', 'permission', 'delete'),
-('permission:manage', 'Permission to manage permissions', 'permission', 'manage'),
+('permission:manage', 'Permission to manage permissions', 'permission', 'manage');
 
 -- +goose Down
 -- +goose StatementBegin

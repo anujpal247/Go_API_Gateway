@@ -1,6 +1,7 @@
 package app
 
 import (
+	"AuthInGo/config/db"
 	"AuthInGo/controllers"
 	"AuthInGo/db/repositories"
 	"AuthInGo/router"
@@ -32,7 +33,13 @@ func NewApplication(cfg Config) *Application {
 
 func (app *Application) Run() error {
 
-	ur := repositories.NewUserRepositoryImpl()
+	db, err := db.SetupDB()
+	if err != nil {
+		fmt.Println("Error connecting to database", err)
+		return err
+	}
+
+	ur := repositories.NewUserRepositoryImpl(db)
 	us := services.NewUserServiceImpl(ur)
 	uc := controllers.NewUserController(us)
 	uRouter := router.NewUserRouter(uc)
