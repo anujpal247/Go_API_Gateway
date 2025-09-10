@@ -65,3 +65,13 @@ func (u *UserController) GetUserById(w http.ResponseWriter, r *http.Request) {
 	fmt.Println("User fetched successfully: ", user)
 	utils.WriteJsonSuccessResponse(w, http.StatusOK, "User fetched successfully", user)
 }
+
+func (u *UserController) GetAllUser(w http.ResponseWriter, r *http.Request) {
+	users, err := u.userService.GetAllUser()
+	if err != nil {
+		utils.WriteJsonErrorResponse(w, http.StatusBadRequest, "Error fetching users", err)
+		return
+	}
+
+	utils.WriteJsonSuccessResponse(w, http.StatusOK, "Users fetched successfully", users)
+}

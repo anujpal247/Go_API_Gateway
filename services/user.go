@@ -15,6 +15,7 @@ type UserService interface {
 	CreateUser(payload *dto.CreateUserRequestDTO) (*models.User, error)
 	GetUserById(id string) (*models.User, error)
 	LoginUser(payload *dto.LoginUserRequestDTO) (string, error)
+	GetAllUser() ([]*models.User, error)
 }
 
 type UserServiceImpl struct {
@@ -103,4 +104,20 @@ func (u *UserServiceImpl) LoginUser(payload *dto.LoginUserRequestDTO) (string, e
 	fmt.Println("Token: ", tokenString)
 
 	return tokenString, nil
+}
+
+func (u *UserServiceImpl) GetAllUser() ([]*models.User, error) {
+	users, err := u.userRepository.GetAll()
+
+	if err != nil {
+		fmt.Println("Error fetching users: ", err)
+		return nil, err
+	}
+
+	if users == nil {
+		fmt.Println("No users found")
+		return nil, fmt.Errorf("no users found")
+	}
+
+	return users, nil
 }
