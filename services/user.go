@@ -54,6 +54,12 @@ func (u *UserServiceImpl) GetUserById(id string) (*models.User, error) {
 		fmt.Println("Error fetching user: ", err)
 		return nil, err
 	}
+
+	if user == nil {
+		fmt.Println("No user found with given user ID")
+		return nil, fmt.Errorf("no user found with given user ID: %s", id)
+	}
+
 	return user, nil
 }
 

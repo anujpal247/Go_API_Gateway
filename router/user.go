@@ -21,4 +21,6 @@ func (r *UserRouter) Register(router chi.Router) {
 	router.With(middlewares.CreateUserRequestValidator).Post("/signup", r.userController.CreateUser)
 
 	router.With(middlewares.LoginUserRequestValidator).Post("/login", r.userController.LoginUser)
+
+	router.With(middlewares.JWTAuthMiddleware).Get("/profile", r.userController.GetUserById)
 }

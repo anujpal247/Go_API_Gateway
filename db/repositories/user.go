@@ -54,6 +54,7 @@ func (u *UserRepositoryImpl) GetById(id string) (*models.User, error) {
 	user := &models.User{}
 
 	err := row.Scan(&user.Id, &user.Username, &user.Email, &user.CreatedAt, &user.UpdatedAt)
+
 	if err != nil {
 		if err == sql.ErrNoRows {
 			fmt.Println("No user found with given user ID")
@@ -63,7 +64,8 @@ func (u *UserRepositoryImpl) GetById(id string) (*models.User, error) {
 			return nil, err
 		}
 	}
-	return nil, nil
+
+	return user, nil
 }
 
 func (u *UserRepositoryImpl) GetByEmail(email string) (*models.User, error) {
