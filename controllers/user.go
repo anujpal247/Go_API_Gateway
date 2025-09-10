@@ -75,3 +75,24 @@ func (u *UserController) GetAllUser(w http.ResponseWriter, r *http.Request) {
 
 	utils.WriteJsonSuccessResponse(w, http.StatusOK, "Users fetched successfully", users)
 }
+
+func (u *UserController) DeleteUserById(w http.ResponseWriter, r *http.Request) {
+	userId := r.URL.Query().Get("id")
+	if userId == "" {
+		userId = r.Context().Value("userId").(string)
+	}
+
+	if userId == "" {
+		utils.WriteJsonErrorResponse(w, http.StatusBadRequest, "User Id is required", fmt.Errorf("user id missing"))
+		return
+	}
+
+	fmt.Println("userId from context or query: ", userId)
+	err := u.userService.DeleteUserById(userId)
+	if err != nil {
+		utils.WriteJsonErrorResponse(w, http.StatusBadRequest, "Error deleting user", err)
+		return
+	}
+
+	utils.WriteJsonSuccessResponse(w, http.StatusOK, "User deleted successfully", nil)
+}

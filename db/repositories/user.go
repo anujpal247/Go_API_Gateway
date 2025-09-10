@@ -11,7 +11,7 @@ type UserRepository interface {
 	GetById(id string) (*models.User, error)
 	GetByEmail(email string) (*models.User, error)
 	GetAll() ([]*models.User, error)
-	DeleteById(id int64) error
+	DeleteById(id string) error
 }
 
 type UserRepositoryImpl struct {
@@ -121,9 +121,10 @@ func (u *UserRepositoryImpl) GetAll() ([]*models.User, error) {
 	return users, nil
 }
 
-func (u *UserRepositoryImpl) DeleteById(id int64) error {
+func (u *UserRepositoryImpl) DeleteById(id string) error {
 	query := "DELETE FROM users WHERE id = ?"
 	result, err := u.db.Exec(query, id)
+	fmt.Println("result: ", result)
 	if err != nil {
 		fmt.Println("Error deleting user: ", err)
 		return err

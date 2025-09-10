@@ -16,6 +16,7 @@ type UserService interface {
 	GetUserById(id string) (*models.User, error)
 	LoginUser(payload *dto.LoginUserRequestDTO) (string, error)
 	GetAllUser() ([]*models.User, error)
+	DeleteUserById(id string) error
 }
 
 type UserServiceImpl struct {
@@ -120,4 +121,15 @@ func (u *UserServiceImpl) GetAllUser() ([]*models.User, error) {
 	}
 
 	return users, nil
+}
+
+func (u *UserServiceImpl) DeleteUserById(id string) error {
+	err := u.userRepository.DeleteById(id)
+
+	if err != nil {
+		fmt.Println("Error deleting user: ", err)
+		return err
+	}
+
+	return nil
 }

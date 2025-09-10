@@ -25,4 +25,7 @@ func (r *UserRouter) Register(router chi.Router) {
 	router.With(middlewares.JWTAuthMiddleware).Get("/profile", r.userController.GetUserById)
 
 	router.Get("/users", r.userController.GetAllUser)
+
+	router.With(middlewares.JWTAuthMiddleware).Delete("/users", r.userController.DeleteUserById)
+
 }
