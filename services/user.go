@@ -1,11 +1,14 @@
 package services
 
 import (
+	"AuthInGo/config/env"
 	"AuthInGo/db/repositories"
 	"AuthInGo/dto"
 	"AuthInGo/models"
 	"AuthInGo/utils"
 	"fmt"
+
+	"github.com/golang-jwt/jwt/v5"
 )
 
 type UserService interface {
@@ -73,8 +76,25 @@ func (u *UserServiceImpl) LoginUser(payload *dto.LoginUserRequestDTO) (string, e
 
 	if !isPasswordValid {
 		fmt.Println("Password does not match")
-		return "", nil
+		return "", fmt.Errorf("password does not match")
 	}
 
-	return "", nil
+	// step 4: if password is valid, generate jwt token
+	jwtPayload := jwt.MapClaims{
+		"email": user.Email,
+		"id":    user.Id,
+	}
+
+	token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwtPayload)
+
+	tokenString, err := token.SignedString([]byte(env.GetString("JWT_SECRET", "token")))
+
+	if err != nil {
+		fmt.Println("Error signing token: ", err)
+		return "", err
+	}
+
+	fmt.Println("Token: ", tokenString)
+
+	return tokenString, nil
 }

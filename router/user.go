@@ -19,4 +19,6 @@ func NewUserRouter(_userController *controllers.UserController) Router {
 
 func (r *UserRouter) Register(router chi.Router) {
 	router.With(middlewares.CreateUserRequestValidator).Post("/signup", r.userController.CreateUser)
+
+	router.With(middlewares.LoginUserRequestValidator).Post("/login", r.userController.LoginUser)
 }

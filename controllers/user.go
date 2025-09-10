@@ -28,3 +28,16 @@ func (u *UserController) CreateUser(w http.ResponseWriter, r *http.Request) {
 
 	utils.WriteJsonSuccessResponse(w, http.StatusOK, "User created successfully", user)
 }
+
+func (u *UserController) LoginUser(w http.ResponseWriter, r *http.Request) {
+	payload := r.Context().Value("payload").(dto.LoginUserRequestDTO)
+
+	token, err := u.userService.LoginUser(&payload)
+
+	if err != nil {
+		utils.WriteJsonErrorResponse(w, http.StatusBadRequest, "Error logging in user", err)
+		return
+	}
+
+	utils.WriteJsonSuccessResponse(w, http.StatusOK, "User logged in successfully", token)
+}
