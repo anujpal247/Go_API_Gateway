@@ -10,7 +10,7 @@ type Router interface {
 	Register(r chi.Router)
 }
 
-func SetupRouter(userRouter Router, roleRouter Router) *chi.Mux {
+func SetupRouter(userRouter Router, roleRouter Router, permissionRouter Router) *chi.Mux {
 	chiRouter := chi.NewRouter()
 
 	chiRouter.Get("/ping", controllers.PingHandler)
@@ -18,6 +18,8 @@ func SetupRouter(userRouter Router, roleRouter Router) *chi.Mux {
 	userRouter.Register(chiRouter)
 
 	roleRouter.Register(chiRouter)
+
+	permissionRouter.Register(chiRouter)
 
 	return chiRouter
 }
