@@ -43,9 +43,15 @@ func (app *Application) Run() error {
 	us := services.NewUserServiceImpl(ur)
 	uc := controllers.NewUserController(us)
 	uRouter := router.NewUserRouter(uc)
+
+	rr := repositories.NewRoleRepositoryImpl(db)
+	rs := services.NewRoleServiceImpl(rr)
+	rc := controllers.NewRoleController(rs)
+	rRouter := router.NewRoleRouter(rc)
+
 	server := &http.Server{
 		Addr:         app.Config.Addr,
-		Handler:      router.SetupRouter(uRouter), // setup chi router
+		Handler:      router.SetupRouter(uRouter, rRouter), // setup chi router
 		ReadTimeout:  10 * time.Second,
 		WriteTimeout: 10 * time.Second,
 	}
